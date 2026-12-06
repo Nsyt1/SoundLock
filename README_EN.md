@@ -19,7 +19,7 @@ Suppresses sudden gunshots, explosions, and audio spikes in FPS games so you can
 
 > **About This Project**: An enhanced C++ rewrite and upgrade based on the classic **Sound Lock** utility. Fixes limiter conflicts with virtual audio enhancers (such as **FxSound**) and multi-channel DACs, and adds **Dynamic Foreground App Detection** and a **System Process Picker**.
 >
-> **Isolated Side-by-Side Coexistence**: Uses a dedicated registry key (`HKCU\Software\SoundLockEnhanced`), startup entry (`Run\SoundLockEnhanced`), single-instance mutex, and process identity (Task Manager shows **`声音锁 (Sound Lock)`**, executable **`Sound Lock.exe`**, distinct from original `SoundLock.exe`). Safe to install alongside original Sound Lock (just do not enable both limiters simultaneously).
+> **Isolated Side-by-Side Coexistence**: Uses a dedicated registry key (`HKCU\Software\SoundLockEnhanced`), startup entry (`Run\SoundLockEnhanced`), and independent process (Task Manager shows **`声音锁 (Sound Lock)`**, executable `Sound Lock.exe`). Safe to install alongside original Sound Lock (just do not enable both limiters simultaneously).
 
 ---
 
@@ -64,10 +64,13 @@ Suppresses sudden gunshots, explosions, and audio spikes in FPS games so you can
 
 Portable, single-file `.exe` with statically linked runtime libraries — no .NET or VC++ Redistributable required:
 
-1. Download `Sound Lock.exe` (displayed as `Sound.Lock.exe` on GitHub Releases) from **[Releases](https://github.com/Nsyt1/SoundLock/releases)**.
+1. Download `Sound Lock.exe` from **[Releases](https://github.com/Nsyt1/SoundLock/releases)**.
 2. Place it in a permanent folder and double-click to run (starts quietly in the system tray).
 
-> **Note**: Place `Sound Lock.exe` in a permanent folder before enabling "Run at Windows startup". If you later move the file, startup will stop working until you run it once from the new folder (which automatically restores the startup path).
+> [!CAUTION]
+> $\color{#D93025}{\textbf{Note:}}$ $\color{#D93025}{\text{Place it in a permanent folder before enabling startup;}}$ $\color{#D93025}{\text{if you move its location, startup will stop working—}}$ $\color{#D93025}{\text{simply run the app once in the new folder to restore startup automatically.}}$
+>
+> $\color{#D93025}{\textbf{Note:}}$ $\color{#D93025}{\text{If you rename the .exe after enabling startup,}}$ $\color{#D93025}{\text{startup will also stop working just like moving the folder—}}$ $\color{#D93025}{\text{simply run the renamed .exe once to restore startup automatically.}}$
 
 3. **Recommended FPS Gaming Setup (Zero Impact on Videos & Music)**:
    - Keep your regular Windows volume where you prefer for media (e.g. `50%`) and set the limiter slider to your gaming ceiling (e.g. `30%`);
