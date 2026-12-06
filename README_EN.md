@@ -67,10 +67,9 @@ Portable, single-file `.exe` with statically linked runtime libraries — no .NE
 1. Download `Sound Lock.exe` from **[Releases](https://github.com/Nsyt1/SoundLock/releases)**.
 2. Place it in a permanent folder and double-click to run (starts quietly in the system tray).
 
-> [!CAUTION]
-> $\color{#D93025}{\textbf{Note:}}$ $\color{#D93025}{\text{Place it in a permanent folder before enabling startup;}}$ $\color{#D93025}{\text{if you move its location, startup will stop working—}}$ $\color{#D93025}{\text{simply run the app once in the new folder to restore startup automatically.}}$
+> **Note**: Place it in a permanent folder before enabling startup; if you move its location, startup will stop working—simply run the app once in the new folder to restore startup automatically.
 >
-> $\color{#D93025}{\textbf{Note:}}$ $\color{#D93025}{\text{If you rename the .exe after enabling startup,}}$ $\color{#D93025}{\text{startup will also stop working just like moving the folder—}}$ $\color{#D93025}{\text{simply run the renamed .exe once to restore startup automatically.}}$
+> **Note**: If you rename the `.exe` after enabling startup, startup will also stop working just like moving the folder—simply run the renamed `.exe` once to restore startup automatically.
 
 3. **Recommended FPS Gaming Setup (Zero Impact on Videos & Music)**:
    - Keep your regular Windows volume where you prefer for media (e.g. `50%`) and set the limiter slider to your gaming ceiling (e.g. `30%`);
