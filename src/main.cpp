@@ -914,6 +914,19 @@ void HideMainPopupOnDeactivate(HWND hwnd) {
     }
 }
 
+void ShowMainPopupAlwaysVisible() {
+    if (!g_app.hwndMain || !IsWindow(g_app.hwndMain)) return;
+    if (!g_app.isVisible) {
+        SetWindowPos(g_app.hwndMain, HWND_TOPMOST, 0, 0, 0, 0,
+                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        g_app.isVisible = true;
+        g_app.lastHideTick = 0;
+        g_app.justShown = false;
+        InvalidateRect(g_app.hwndMain, nullptr, FALSE);
+        UpdateWindow(g_app.hwndMain);
+    }
+}
+
 void ToggleSoundLock() {
     if (!g_app.audio) return;
     if (!g_app.audio->IsEnabled()) {
@@ -2368,6 +2381,9 @@ void ApplySettingsDraft() {
         g_app.settings.alwaysOnTop = g_setWin.draftAlwaysOnTop;
         CheckMenuItem(g_app.hMenuSettings, 3,
                       MF_BYPOSITION | (g_app.settings.alwaysOnTop ? MF_CHECKED : MF_UNCHECKED));
+        if (g_app.settings.alwaysOnTop) {
+            ShowMainPopupAlwaysVisible();
+        }
     }
 
     if (g_app.audio) {
@@ -4869,6 +4885,9 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         if (hMenu == g_app.hMenuSettings && pos == 3) {
             g_app.settings.alwaysOnTop = !g_app.settings.alwaysOnTop;
             CheckMenuItem(hMenu, 3, MF_BYPOSITION | (g_app.settings.alwaysOnTop ? MF_CHECKED : MF_UNCHECKED));
+            if (g_app.settings.alwaysOnTop) {
+                ShowMainPopupAlwaysVisible();
+            }
             SyncSettingsWindowFromApp();
             PersistSettings();
             return 0;
@@ -5044,6 +5063,10 @@ bool InitInstance(HINSTANCE hInst) {
         ApplyRuntimeActiveMode(ACTIVE_OFF);
         g_app.switchAnimPos = 0.0f;
         g_app.dynSwitchAnimPos = 0.0f;
+    }
+
+    if (g_app.settings.alwaysOnTop) {
+        ShowMainPopupAlwaysVisible();
     }
 
     return true;
