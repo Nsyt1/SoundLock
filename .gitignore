@@ -1,0 +1,15 @@
+# Compiled resource & intermediate build files
+src/*.res
+*.o
+*.obj
+_build_*.exe
+
+# IDE & editor files
+.vscode/
+.vs/
+*.user
+*.suo
+*.log
+
+# If you prefer uploading LevelLock.exe only via GitHub Releases, uncomment the line below:
+# *.exe

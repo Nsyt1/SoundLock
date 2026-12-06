@@ -1,0 +1,68 @@
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+#ifndef IDC_STATIC
+#define IDC_STATIC (-1)
+#endif
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+// Manifest (RT_MANIFEST = 24, ID = 1)
+1 24 "SoundLock.manifest"
+
+// Icons (IDI_APP_ICON is the lowest ID so Windows Explorer & Task Manager always pick it)
+IDI_APP_ICON        ICON    "../res/ico_app.ico"
+IDI_TRAY_UNLOCKED   ICON    "../res/ico_unlocked.ico"
+IDI_TRAY_LOCKED     ICON    "../res/ico_locked.ico"
+
+// String Table
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "声音锁"
+    IDS_WINDOW_CLASS        "SOUNDLOCK_ENHANCED_MAIN"
+    IDS_BALLOON_INFO        "声音锁 (Sound Lock) 已启动，将在系统托盘后台继续运行。"
+    IDS_ENABLED             "已开启"
+    IDS_SOUND_LEVEL         "声压上限"
+    IDS_VERSION             "1.6.0"
+    IDS_FILTER_PER_CHANNEL  "分声道限幅（双通道/多声道）"
+    IDS_FILTER_MASTER       "主音量限幅（单通道）"
+    IDS_MENU_FILTER_MODE    "限幅模式"
+    IDS_MENU_CHANNELS       "输出声道"
+    IDS_MENU_DEVICE         "输出设备"
+    IDS_MENU_STARTUP        "开机自动启动"
+    IDS_MENU_AUTOENABLE     "启动时自动开启"
+    IDS_MENU_ALWAYSONTOP    "始终显示主窗口"
+    IDS_MENU_SETTINGS       "设置"
+    IDS_MENU_ABOUT          "关于"
+    IDS_MENU_EXIT           "退出"
+END
+
+// Version Info
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,6,0,0
+ PRODUCTVERSION 1,6,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Sound Lock Enhanced"
+            VALUE "FileDescription", "声音锁 (Sound Lock)"
+            VALUE "FileVersion", "1.6.0"
+            VALUE "InternalName", "SoundLockEnhanced"
+            VALUE "OriginalFilename", "Sound Lock.exe"
+            VALUE "ProductName", "声音锁 (Sound Lock)"
+            VALUE "ProductVersion", "1.6.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END
