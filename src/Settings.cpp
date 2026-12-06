@@ -115,6 +115,9 @@ bool Load(AppSettings& settings) {
     settings.gameAutoMode = (activeMode == 2);
     settings.gameApps     = SplitAppList(gameAppsRaw);
     settings.runAtStartup = IsRunAtStartupEnabled();
+    if (settings.runAtStartup) {
+        SyncStartupPathIfNeeded();
+    }
     return true;
 }
 
@@ -185,6 +188,35 @@ bool SetRunAtStartup(bool enable) {
     }
     RegCloseKey(hKey);
     return rc == ERROR_SUCCESS;
+}
+
+bool SyncStartupPathIfNeeded() {
+    HKEY hKey = nullptr;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, REG_RUN_KEY, 0, KEY_READ, &hKey) != ERROR_SUCCESS) {
+        return false;
+    }
+
+    wchar_t curVal[MAX_PATH * 2] = {};
+    DWORD sz = sizeof(curVal);
+    LONG rc = RegGetValueW(hKey, nullptr, REG_RUN_VAL, RRF_RT_REG_SZ, nullptr, curVal, &sz);
+    bool hadLegacy = false;
+    if (rc != ERROR_SUCCESS) {
+        sz = sizeof(curVal);
+        rc = RegGetValueW(hKey, nullptr, REG_RUN_VAL_OLD, RRF_RT_REG_SZ, nullptr, curVal, &sz);
+        hadLegacy = (rc == ERROR_SUCCESS);
+    }
+    RegCloseKey(hKey);
+
+    if (rc != ERROR_SUCCESS) return false;
+
+    wchar_t exePath[MAX_PATH] = {};
+    if (GetModuleFileNameW(nullptr, exePath, MAX_PATH) == 0) return false;
+    std::wstring expected = std::wstring(L"\"") + exePath + L"\"";
+
+    if (hadLegacy || _wcsicmp(curVal, expected.c_str()) != 0) {
+        return SetRunAtStartup(true);
+    }
+    return true;
 }
 
 bool CleanupAllRegistryData() {

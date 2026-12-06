@@ -1472,16 +1472,19 @@ SettingsLayout ComputeSettingsLayout(UINT chCount, size_t gameCount) {
     }
     L.rcCardGame = { cardL, cardGameTop, cardR, L.gameTagsTop + tagsH + 10 };
 
-    // Section 3 + Card 3: 常规与行为 (3 rows x 42px)
+    // Section 3 + Card 3: 常规与行为 (Row 0 taller for multi-line startup note)
     L.secOptY = L.rcCardGame.bottom + 12;
     int cardOptTop = L.secOptY + 19;
-    const int rowH = 42;
+    const int optRowH[3] = { 62, 42, 42 };
+    int curOptY = cardOptTop;
     for (int i = 0; i < 3; ++i) {
-        int ry = cardOptTop + i * rowH;
-        L.rcOptRows[i] = { cardL, ry, cardR, ry + rowH };
-        L.rcOptSw[i]   = { cardR - 14 - 38, ry + 10, cardR - 14, ry + 32 };
+        int rh = optRowH[i];
+        L.rcOptRows[i] = { cardL, curOptY, cardR, curOptY + rh };
+        int swTop = curOptY + (rh - 22) / 2;
+        L.rcOptSw[i]   = { cardR - 14 - 38, swTop, cardR - 14, swTop + 22 };
+        curOptY += rh;
     }
-    L.rcCardOpt = { cardL, cardOptTop, cardR, cardOptTop + rowH * 3 };
+    L.rcCardOpt = { cardL, cardOptTop, cardR, curOptY };
 
     // Footer bar
     L.footerY = L.rcCardOpt.bottom + 12;
@@ -3307,10 +3310,15 @@ void RenderSettingsWindow(HDC hdcTarget) {
             L"始终显示主窗口"
         };
         const wchar_t* optSubs[3] = {
-            L"登录 Windows 后在系统托盘静默运行",
+            L"注：放到固定文件夹后再开启开机自启；如移动位置开机自启会失效，在新目录重新运行一次软件即可恢复开机自启动。",
             L"启动时恢复上次保存的状态（全局 / 动态 / 停用）",
             L"保持主面板置顶且点击外部不隐藏"
         };
+
+        Font fontSubNote(&fontFam, 10.0f, FontStyleRegular, UnitPixel);
+        StringFormat sfSubWrap;
+        sfSubWrap.SetAlignment(StringAlignmentNear);
+        sfSubWrap.SetLineAlignment(StringAlignmentNear);
 
         for (int i = 0; i < 3; ++i) {
             const RECT& rowRc = L.rcOptRows[i];
@@ -3329,9 +3337,14 @@ void RenderSettingsWindow(HDC hdcTarget) {
             }
 
             g.DrawString(optTitles[i], -1, &fontLabel,
-                         RectF(28.0f, static_cast<REAL>(rowRc.top + 5), 278.0f, 18.0f), &sfLeft, &textPrimary);
-            g.DrawString(optSubs[i], -1, &fontSub,
-                         RectF(28.0f, static_cast<REAL>(rowRc.top + 23), 278.0f, 16.0f), &sfLeft, &textMuted);
+                         RectF(28.0f, static_cast<REAL>(rowRc.top + 5), 292.0f, 18.0f), &sfLeft, &textPrimary);
+            if (i == 0) {
+                g.DrawString(optSubs[i], -1, &fontSubNote,
+                             RectF(28.0f, static_cast<REAL>(rowRc.top + 24), 292.0f, 34.0f), &sfSubWrap, &textMuted);
+            } else {
+                g.DrawString(optSubs[i], -1, &fontSub,
+                             RectF(28.0f, static_cast<REAL>(rowRc.top + 23), 278.0f, 16.0f), &sfLeft, &textMuted);
+            }
 
             const RECT& swRc = L.rcOptSw[i];
             DrawAppleSwitch(g,

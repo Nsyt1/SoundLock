@@ -26,5 +26,6 @@ namespace SettingsStore {
     bool Save(const AppSettings& settings);
     bool IsRunAtStartupEnabled();
     bool SetRunAtStartup(bool enable);
+    bool SyncStartupPathIfNeeded();
     bool CleanupAllRegistryData();
 }
